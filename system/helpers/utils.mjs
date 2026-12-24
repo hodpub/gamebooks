@@ -16,6 +16,14 @@ export async function enrichTextFields(doc, value) {
 }
 
 export async function waitForDice(messageId) {
-  if (game.dice3d && !game.settings.get("dice-so-nice", "disabledForManualRolls", true))
-    await game.dice3d?.waitFor3DAnimationByMessageID(messageId);
+  if (!game.dice3d) return;
+
+  const rolls = game.messages.get(messageId)?.rolls.filter(roll => roll.dice.length) ?? [];
+  if (!rolls.length) return;
+
+  if (game.settings.get("dice-so-nice", "disabledForManualRolls") &&
+    rolls.every(roll => roll.dice.every(die => CONFIG.Dice.fulfillment.methods[die.method]?.interactive)))
+    return;
+
+  await game.dice3d.waitFor3DAnimationByMessageID(messageId);
 }
