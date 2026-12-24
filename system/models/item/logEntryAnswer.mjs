@@ -23,6 +23,8 @@ export default class LogEntryAnswer extends foundry.abstract.DataModel {
   }
 
   get fullText() {
+    if (!this.target) return this.text;
+
     const turnTo = _loc("GAMEBOOKS.Sheets.TurnTo", { target: fromUuidSync(this.target).name });
     if (!this.text)
       return turnTo;
