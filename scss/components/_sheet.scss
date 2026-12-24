@@ -28,6 +28,8 @@
       grid-template-rows: auto auto minmax(0, 1fr);
       column-gap: 1rem;
       min-height: 0;
+      height: 100%;
+      padding-bottom: 0;
     }
 
     &.gamebooks-npc {
@@ -64,13 +66,23 @@
     }
 
     .gamebooks-log-entries {
+      color-scheme: var(--color-scheme);
+      background: light-dark(var(--color-light-1), var(--color-cool-5));
+      color: light-dark(var(--color-dark-2), var(--color-light-2));
+      --color-form-label: currentColor;
       grid-column: 2;
       grid-row: 1 / -1;
+      display: block;
       min-width: 0;
       min-height: 0;
       overflow: auto;
       border-left: 1px solid var(--color-border-light-primary);
       padding: 1rem;
+      margin-right: -16px;
+
+      img {
+        cursor: pointer;
+      }
 
       .log-entry-actions {
         display: flex;
@@ -106,6 +118,67 @@
             opacity: 0.5;
             pointer-events: none;
           }
+        }
+      }
+    }
+
+    .tab[data-tab="properties"] {
+      align-content: start;
+      gap: 0.5rem;
+
+      &.active {
+        display: grid;
+      }
+
+      >fieldset {
+        display: grid;
+        border-radius: 0;
+        min-width: 0;
+      }
+
+      >fieldset.investigator-health {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.5rem;
+      }
+
+      >fieldset.investigator-conspicuousness {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(6rem, 1.5fr);
+        gap: 0.5rem;
+      }
+
+      .gamebooks-attribute {
+        min-width: 0;
+
+        .form-fields {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) auto;
+          gap: 0.25rem;
+
+          input {
+            min-width: 0;
+            width: 100%;
+          }
+
+          button {
+            width: 2rem;
+            height: 2rem;
+            padding: 0;
+          }
+        }
+      }
+
+      >.form-group:has(prose-mirror) {
+        grid-column: 1 / -1;
+      }
+
+      .form-group {
+        min-width: 0;
+        margin: 0;
+        gap: 0;
+
+        &:not(:has(prose-mirror)) {
+          border: 2px groove var(--color-fieldset-border);
+          padding: 0 0.5rem 0.5rem;
         }
       }
     }
@@ -260,6 +333,85 @@
   .tab[data-tab="actions"] {
     .form-group a {
       flex: 0;
+    }
+  }
+}
+
+.sheet {
+  .test-roll {
+    background: var(--content-link-background);
+    border: 1px solid var(--content-link-border-color);
+    border-radius: 2px;
+    color: var(--content-link-text-color);
+    margin: 0 0 0 0.25rem;
+    padding: 1px 4px 0;
+    width: fit-content;
+    cursor: pointer;
+    text-decoration: none;
+
+    &:is(span, a) {
+      display: inline-block;
+    }
+
+    &:hover {
+      text-shadow: 0 0 8px var(--color-shadow-primary);
+    }
+
+    &::before {
+      height: 16px;
+      display: block;
+      width: 16px;
+      float: left;
+      margin-right: 2px;
+    }
+  }
+}
+
+.application.sheet.gamebooks [aria-disabled="true"],
+.sheet .test-roll[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: default;
+  pointer-events: none;
+}
+
+.gamebooks-log-entries {
+  .answer {
+    width: 90%;
+    border: solid 1px;
+    padding: 0.5rem;
+    margin: 1rem auto;
+
+    &.rollable:not(.disabled) {
+      cursor: pointer;
+
+      &:hover {
+        background-color: color-mix(in srgb, currentColor 10%, transparent);
+      }
+    }
+
+    &.disabled {
+      cursor: default;
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    &.unselected {
+      background-color: light-dark(var(--color-light-4), var(--color-dark-6));
+    }
+
+    &.selected {
+      background-color: var(--gamebooks-answer-selected-background, light-dark(var(--color-light-4), var(--color-dark-6)));
+      color: var(--gamebooks-answer-selected-color, inherit);
+    }
+
+    p {
+      margin: 0 !important;
+    }
+
+    .answer-turn:has(+p) {
+      margin-left: 10px;
+      white-space: nowrap;
+      float: right;
     }
   }
 }
