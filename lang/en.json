@@ -155,7 +155,9 @@
           "supplies": {
             "legend": "Supply offers",
             "itemUuid": "Item",
-            "quantity": "Quantity"
+            "quantity": "Quantity",
+            "field": "Add to",
+            "ammunition": "Ammunition"
           },
           "encounter": {
             "label": "Enemies",

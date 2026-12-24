@@ -49,13 +49,6 @@ export class LogEntryItemSheet extends GamebookItemSheet {
     { inplace: false }
   );
 
-  /** @inheritdoc */
-  async _preparePartContext(partId, context) {
-    context = await super._preparePartContext(partId, context);
-    if (partId === "actions") context.emptySupplyUuid = [];
-    return context;
-  }
-
   static async _createAnswer(event, target) {
     const answer = new LogEntryAnswer();
     return this.item.update({ [`system.answers.${answer._id}`]: answer });

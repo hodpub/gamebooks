@@ -37,13 +37,15 @@ export default class LogEntry extends BaseItem {
         ...REQUIRED_INTEGER, min: 1,
         label: "GAMEBOOKS.Item.logEntry.FIELDS.supplies.quantity",
       }),
+      field: new fields.StringField({
+        required: true, initial: "quantity", choices: {
+          quantity: "GAMEBOOKS.Item.logEntry.FIELDS.supplies.quantity",
+          ammunition: "GAMEBOOKS.Item.logEntry.FIELDS.supplies.ammunition",
+        },
+        label: "GAMEBOOKS.Item.logEntry.FIELDS.supplies.field",
+      }),
     }), {
       initial: [],
-      validate: supplies => {
-        const itemUuids = supplies.map(supply => supply.itemUuid).filter(Boolean);
-        return new Set(itemUuids).size === itemUuids.length;
-      },
-      validationError: "must not offer the same Item twice",
     });
     schema.encounter = new fields.SetField(new fields.DocumentUUIDField({ type: "Actor", nullable: false }), { initial: [] });
 

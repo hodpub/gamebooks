@@ -183,14 +183,22 @@ export class GamebooksActorSheet extends api.HandlebarsApplicationMixin(sheets.A
             entry,
             hasActions: entry.system.supplies.some(offer => offer.itemUuid) || entry.system.encounter.size > 0,
             hasEncounter: entry.system.encounter.size > 0,
-            supplies: await Promise.all(entry.system.supplies.filter(offer => offer.itemUuid).map(async (offer) => {
-              const source = await fromUuid(offer.itemUuid);
-              return {
-                ...offer,
-                name: source?.name ?? game.i18n.localize("GAMEBOOKS.Sheets.MissingSupplyItem"),
-                available: Number.isFinite(source?.system?.quantity),
-              };
-            })),
+            supplies: await Promise.all(entry.system.supplies
+              .map((offer, index) => ({ offer, index }))
+              .filter(({ offer }) => offer.itemUuid)
+              .map(async ({ offer, index }) => {
+                const source = await fromUuid(offer.itemUuid);
+                const field = offer.field ?? "quantity";
+                return {
+                  ...offer,
+                  index,
+                  name: field === "ammunition"
+                    ? game.i18n.localize("GAMEBOOKS.Item.logEntry.FIELDS.supplies.ammunition")
+                    : source?.name || game.i18n.localize("GAMEBOOKS.Sheets.MissingSupplyItem"),
+                  available: Number.isFinite(source?.system?.[field]) &&
+                    (field !== "ammunition" || this.actor.items.has(source.id)),
+                };
+              })),
           })));
         context.canProgress = this.actor.system.isAlive !== false;
         break;
@@ -488,19 +496,30 @@ export class GamebooksActorSheet extends api.HandlebarsApplicationMixin(sheets.A
     event.preventDefault();
     if (this.actor.system.isAlive === false) return;
     const entry = this._getEmbeddedDocument(target);
-    const itemUuid = target.dataset.itemUuid;
-    const offer = entry?.system.supplies.find(supply => supply.itemUuid === itemUuid);
-    if (!offer) return;
+    const index = Number(target.dataset.offerIndex);
+    const offer = entry?.system.supplies[index];
+    if (!offer || offer.itemUuid !== target.dataset.itemUuid) return;
+    const { itemUuid } = offer;
+    const field = offer.field ?? "quantity";
 
     let collected = false;
     try {
       const source = await fromUuid(itemUuid);
-      if (!Number.isFinite(source?.system?.quantity)) {
+      if (!Number.isFinite(source?.system?.[field])) {
         ui.notifications.error("Supply item could not be found.");
         return;
       }
+      const item = this.actor.items.get(source.id);
+      if (field === "ammunition" && !item) {
+        ui.notifications.error("The weapon must be carried to collect its ammunition.");
+        return;
+      }
+      if (item && !Number.isFinite(item.system[field])) {
+        ui.notifications.error("The carried Item cannot receive this supply.");
+        return;
+      }
       const weight = this.actor.system.carriedWeight;
-      if (weight + (source.system.weight ?? 0) * offer.quantity > this.carryingLimit) {
+      if (field === "quantity" && weight + (source.system.weight ?? 0) * offer.quantity > this.carryingLimit) {
         ui.notifications.warn(game.i18n.format("GAMEBOOKS.Sheets.CarryingLimit", {
           item: source.name,
           weight,
@@ -509,9 +528,8 @@ export class GamebooksActorSheet extends api.HandlebarsApplicationMixin(sheets.A
         return;
       }
 
-      const item = this.actor.items.get(source.id);
       if (item)
-        await item.update({ "system.quantity": (item.system.quantity ?? 0) + offer.quantity });
+        await item.update({ [`system.${field}`]: item.system[field] + offer.quantity });
       else {
         const data = source.toObject();
         data.system.quantity = offer.quantity;
@@ -519,7 +537,7 @@ export class GamebooksActorSheet extends api.HandlebarsApplicationMixin(sheets.A
       }
       collected = true;
       await entry.update({
-        "system.supplies": entry.system.supplies.filter(supply => supply.itemUuid !== itemUuid),
+        "system.supplies": entry.system.supplies.filter((_supply, offerIndex) => offerIndex !== index),
       });
       target.remove();
     }

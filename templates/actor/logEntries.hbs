@@ -7,7 +7,7 @@
         <div class="log-entry-actions">
           {{#each logEntry.supplies as |supply|}}
             {{#if supply.available}}
-              <a class="supply-action" data-action="collectSupply" data-item-uuid="{{supply.itemUuid}}"><i class="fas fa-box-open"></i> {{localize "GAMEBOOKS.Sheets.CollectSupply" quantity=supply.quantity item=supply.name}}</a>
+              <a class="supply-action" data-action="collectSupply" data-offer-index="{{supply.index}}" data-item-uuid="{{supply.itemUuid}}"><i class="fas fa-box-open"></i> {{localize "GAMEBOOKS.Sheets.CollectSupply" quantity=supply.quantity item=supply.name}}</a>
             {{else}}
               <a class="supply-action disabled" aria-disabled="true" data-tooltip="{{supply.itemUuid}}"><i class="fas fa-box-open"></i> {{supply.name}}</a>
             {{/if}}

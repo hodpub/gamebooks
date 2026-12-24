@@ -3,15 +3,12 @@
     <legend>{{localize "GAMEBOOKS.Item.logEntry.FIELDS.supplies.legend"}}</legend>
     <a data-action="createSupply"><i class="fas fa-plus"></i> {{localize "DOCUMENT.New" type=(localize "GAMEBOOKS.Item.logEntry.FIELDS.supplies.legend")}}</a>
     {{#each system.supplies as |supply|}}
-      <div class="log-actions">
-        {{#if supply.itemUuid}}
-          {{formGroup @root.systemFields.supplies.element.fields.itemUuid value=supply.itemUuid name=(concat "system.supplies." @index ".itemUuid") localize=true}}
-        {{else}}
-          {{formGroup @root.systemFields.supplies.element.fields.itemUuid value=@root.emptySupplyUuid name=(concat "system.supplies." @index ".itemUuid") localize=true}}
-        {{/if}}
+      <fieldset class="log-actions">
+        {{formGroup @root.systemFields.supplies.element.fields.itemUuid value=supply.itemUuid name=(concat "system.supplies." @index ".itemUuid") localize=true}}
         {{formGroup @root.systemFields.supplies.element.fields.quantity value=supply.quantity name=(concat "system.supplies." @index ".quantity") localize=true}}
+        {{formGroup @root.systemFields.supplies.element.fields.field value=supply.field name=(concat "system.supplies." @index ".field") localize=true}}
         <a data-action="deleteSupply" data-index="{{@index}}" data-tooltip="Delete"><i class="fas fa-trash"></i></a>
-      </div>
+      </fieldset>
     {{/each}}
   </fieldset>
   <fieldset>
