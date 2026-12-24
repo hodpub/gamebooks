@@ -31,7 +31,7 @@
     }
 
     &.gamebooks-npc {
-      width: 600px;
+      max-width: 600px;
 
       .window-content {
         grid-template-columns: minmax(0, 1fr);

@@ -19,7 +19,7 @@ export class GamebooksActorSheet extends api.HandlebarsApplicationMixin(sheets.A
   static DEFAULT_OPTIONS = {
     classes: ["gamebooks", "actor", "standard-form"],
     position: {
-      width: 600,
+      width: 1200,
       height: 800,
       left: 100,
       top: 0,
