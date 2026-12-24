@@ -34,7 +34,7 @@ Hooks.once("init", function() {
   registerSettings();
   CONFIG.GAMEBOOKS = GAMEBOOKS;
   CONFIG.GAMEBOOKS.permittedActorPaths = permittedActorPaths;
-  registerLogEntryActorPaths(["system.description", "system.notedParagraph"]);
+  registerLogEntryActorPaths(["system.description", "system.notedParagraph", "system.health.value"]);
 
   for (const docCls of Object.values(documents)) {
     if (!docCls.documentName)
