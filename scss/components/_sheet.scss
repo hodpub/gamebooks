@@ -408,10 +408,11 @@
       margin: 0 !important;
     }
 
-    .answer-turn:has(+p) {
+    .answer-turn {
       margin-left: 10px;
       white-space: nowrap;
       float: right;
+      font-style: italic;
     }
   }
 }
