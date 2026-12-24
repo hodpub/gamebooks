@@ -3,7 +3,7 @@
 
 > [!NOTE]
 > ## Generic system
-> Gamebooks is a generic system that allows you to play gamebooks. However, the system has a generic implementation. Official modules released by Hod Publishing includes actors sheets and automations for the usage.
+> Gamebooks provides shared tools for playing gamebooks. Its generic actor sheet works on its own; Hod Publishing book modules add their own rules, layouts, content, and automations.
 >
 > ## Free personal usage. For commercial usage, contact Hod Publishing.
 >
@@ -17,15 +17,15 @@
 </div>
 
 <ul>
-<li>Dice roller</li>
-<li>Generic actor sheets</li>
-<li>Log Entry item
-<ul>
-<li>Description</li>
-<li>"Turn to" options</li>
+<li>Generic actor and item sheets, with Health, inventory, and a Log Entries panel on the actor sheet, plus Active Effects</li>
+<li>Log Entries with rich descriptions, "Turn to" answers, and navigation to the next entry</li>
+<li>Log Entry actions for collecting supplies and starting encounters with NPCs</li>
+<li>Optional Log Entry changes to registered Actor fields when an entry is added</li>
+<li>Equipment with quantity, weight, carried-weight tracking, and healing items</li>
+<li>Roll-under and roll-over dice tests, chat commands, and configurable critical and fumble results</li>
+<li>Shared Simon Birks NPC and weapon models, with encounter controls in the combat tracker for books that use them</li>
 </ul>
-</li>
-</ul>
+<p>Book modules can provide their own actor fields and sheets, item actions, combat rules, and gamebook content. The system does not include a gamebook to play.</p>
 <!-- <table style="width: 100%;">
 <tbody>
 <tr>
