@@ -1,0 +1,45 @@
+.gamebooks-combatant-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 0.75rem;
+  row-gap: 0.15rem;
+  margin-top: 0.25rem;
+  font-size: var(--font-size-11);
+  font-weight: normal;
+  opacity: 0.8;
+
+  > span {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.25rem;
+    white-space: nowrap;
+  }
+}
+
+.combatant-control.gamebooks-target[aria-pressed="true"] {
+  color: var(--color-text-hyperlink);
+}
+
+.gamebooks-weapons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-top: 0.25rem;
+
+  .gamebooks-weapon {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    width: auto;
+    min-width: 2rem;
+    height: 1.75rem;
+    padding: 0.1rem 0.25rem;
+    font-size: var(--font-size-11);
+  }
+
+  img {
+    width: 1.25rem;
+    height: 1.25rem;
+    object-fit: contain;
+  }
+}

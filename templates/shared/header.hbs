@@ -1,0 +1,14 @@
+<header class="sheet-header flexrow">
+  <img
+    class="profile-img"
+    src="{{model.img}}"
+    alt="{{model.name}}"
+    {{#if editable}}
+    data-action="editImage"
+    data-edit="img"
+    {{/if}}
+    data-tooltip="{{model.name}}"
+    height="100" width="100"
+  >
+  {{formInput modelFields.name value=model.name}}
+</header>

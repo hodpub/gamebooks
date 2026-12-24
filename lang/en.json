@@ -1,0 +1,179 @@
+{
+  "GAMEBOOKS": {
+    "Combat": {
+      "Attack": "Attack",
+      "Target": "Target this NPC",
+      "SelectTarget": "Select a living NPC target first.",
+      "AllNpcsDefeated": "{name} defeated all the NPCs.",
+      "NoAmmunition": "This weapon has no ammunition.",
+      "NoDamageRule": "This weapon has no damage rule.",
+      "PostAttackFailed": "The attack was resolved, but its additional effect failed.",
+      "Hit": "{attacker} hits {defender} for {damage} damage.",
+      "Kill": "{attacker} hits {defender} for {damage} damage, and the {defender} died.",
+      "OutrightKill": "{attacker} killed outright {defender}.",
+      "Miss": "{attacker} misses {defender}."
+    },
+    "Settings": {
+      "debug": {
+        "Name": "Debug",
+        "Hint": "Enable debug features provided by modules."
+      },
+      "Updated": "Gamebooks roll settings have changed.",
+      "Chat": {
+        "critical": { "value": "Critical value", "check": "Check target for critical" },
+        "fumble": { "value": "Fumble value", "check": "Check target for fumble" }
+      },
+      "under": {
+        "Label": "Roll under",
+        "critical": {
+          "value": { "Name": "Critical value (roll under)", "Hint": "Enter a number, min, max, or off. Min and max use the limits of this roll's formula; off disables this critical." },
+          "check": { "Name": "Check target for critical (roll under)", "Hint": "Only count a critical when the target is at or above the critical value." }
+        },
+        "fumble": {
+          "value": { "Name": "Fumble value (roll under)", "Hint": "Enter a number, min, max, or off. Min and max use the limits of this roll's formula; off disables this fumble." },
+          "check": { "Name": "Check target for fumble (roll under)", "Hint": "Only count a fumble when the target is at or below the fumble value." }
+        }
+      },
+      "over": {
+        "Label": "Roll over",
+        "critical": {
+          "value": { "Name": "Critical value (roll over)", "Hint": "Enter a number, min, max, or off. Min and max use the limits of this roll's formula; off disables this critical." },
+          "check": { "Name": "Check target for critical (roll over)", "Hint": "Only count a critical when the target is at or below the critical value." }
+        },
+        "fumble": {
+          "value": { "Name": "Fumble value (roll over)", "Hint": "Enter a number, min, max, or off. Min and max use the limits of this roll's formula; off disables this fumble." },
+          "check": { "Name": "Check target for fumble (roll over)", "Hint": "Only count a fumble when the target is at or above the fumble value." }
+        }
+      }
+    },
+    "Effect": {
+      "Temporary": "Temporary",
+      "Passive": "Passive",
+      "Inactive": "Inactive",
+      "Label": "Effect",
+      "Toggle": "Toggle Effect"
+    },
+    "Sheets": {
+      "CarriedWeight": "Carried weight",
+      "UseHealingItem": "Use {item} to restore {health} Health",
+      "CollectSupply": "Collect {quantity} x {item}",
+      "MissingSupplyItem": "Missing supply Item",
+      "StartCombat": "FIGHT!",
+      "CarryingLimit": "Cannot collect {item}: carrying {weight} of {limit} weight points. Discard something first.",
+      "Labels": {
+        "ActorSheet": "Default Gamebooks Actor Sheet",
+        "ItemSheet": "Default Gamebooks Item Sheet"
+      },
+      "Tabs": {
+        "properties": "Properties",
+        "items": "Items",
+        "logEntries": "Log Entries",
+        "effects": "Effects",
+        "answers": "Answers",
+        "actions": "Actions"
+      }
+    },
+    "Roll": {
+      "Result": {
+        "0": "Fail: ",
+        "1": "Success: ",
+        "2": "Critical: ",
+        "99": "",
+        "-1": "Fumble: "
+      },
+      "bonus": "Bonus"
+    },
+    "Actor": {
+      "simonBirksNpc": {
+        "FIELDS": {
+          "speed": { "label": "Speed" },
+          "accuracy": { "label": "Accuracy" },
+          "damage": { "label": "Damage" }
+        }
+      },
+      "base": {
+        "FIELDS": {
+          "description": { "label": "Description" },
+          "health": {
+            "label": "Health",
+            "value": { "label": "Current" },
+            "max": { "label": "Maximum" }
+          },
+          "notedParagraph": { "label": "Noted paragraph" }
+        }
+      }
+    },
+    "Item": {
+      "base": {
+        "FIELDS": {
+          "description": {
+            "label": "Description"
+          }
+        }
+      },
+      "Equipment": {
+        "UsedHealingItem": "{name} used {item} and recovered {health} health.",
+        "FIELDS": {
+          "quantity": {
+            "label": "Quantity"
+          },
+          "weight": {
+            "label": "Weight"
+          },
+          "itemButtons": {
+            "label": "Item buttons"
+          },
+          "healing": {
+            "label": "Health restored"
+          }
+        }
+      },
+      "logEntry": {
+        "FIELDS": {
+          "actorChanges": {
+            "label": "Actor changes (JSON)",
+            "hint": "Changes apply when this Log Entry is added to an Actor."
+          },
+          "resolved": {
+            "label": "Resolved",
+            "hint": "Do not change this. It will be used by the game system to save when an item is saved."
+          },
+          "answers": {
+            "label": "Answers",
+            "legend": "Answer",
+            "element": {
+              "logEntryAnswer": {
+                "text": {
+                  "label": "Text"
+                },
+                "target": {
+                  "label": "Target"
+                }
+              }
+            }
+          },
+          "supplies": {
+            "legend": "Supply offers",
+            "itemUuid": "Item",
+            "quantity": "Quantity"
+          },
+          "encounter": {
+            "label": "Enemies",
+            "legend": "Encounter",
+            "npc": "NPC"
+          }
+        }
+      }
+    }
+  },
+  "TYPES": {
+    "Actor": {
+      "generic": "Generic Actor",
+      "simonBirksNpc": "NPC [Simon Birks' Gamebooks]"
+    },
+    "Item": {
+      "logEntry": "Log Entry",
+      "equipment": "Equipment"
+    }
+  }
+}

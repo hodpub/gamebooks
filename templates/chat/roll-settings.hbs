@@ -1,0 +1,14 @@
+<p>{{localize "GAMEBOOKS.Settings.Updated"}}</p>
+<ul>
+  {{#each settings as |outcomes direction|}}
+  <li>{{localize (concat "GAMEBOOKS.Settings." direction ".Label")}}
+    <ul>
+      {{#each outcomes as |result outcome|}}
+      {{#each result as | r |}}
+      <li>{{localize (concat "GAMEBOOKS.Settings.Chat." outcome "." @key)}}: {{r}}</li>
+      {{/each}}
+      {{/each}}
+    </ul>
+  </li>
+  {{/each}}
+</ul>

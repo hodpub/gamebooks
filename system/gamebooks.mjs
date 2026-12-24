@@ -1,0 +1,71 @@
+import GAMEBOOKS from "./config/config.mjs";
+import * as apps from "./apps/_module.mjs";
+import * as documents from "./documents/_module.mjs";
+import * as dataModels from "./models/_module.mjs";
+import * as helpers from "./helpers/_module.mjs";
+import { systemId } from "./config/contants.mjs";
+import registerHandlebarsHelpers from "./helpers/handlebars.mjs";
+import { GamebooksCombatTracker } from "./apps/combat/combat-tracker.mjs";
+import { configureRolls, registerSettings, updateDebugClass } from "./config/settings.mjs";
+
+const permittedActorPaths = new Set();
+
+/** Register stored Actor system paths that LogEntries may change. */
+function registerLogEntryActorPaths(paths) {
+  for (const path of paths) {
+    if (typeof path !== "string" ||
+      !path.startsWith("system.") ||
+      path.split(".").some(part => !part))
+      throw new TypeError(`Invalid Actor path: ${path}`);
+    permittedActorPaths.add(path);
+  }
+}
+
+globalThis.gamebooks = {
+  apps,
+  documents,
+  dataModels,
+  helpers,
+  configureRolls,
+  registerLogEntryActorPaths,
+};
+
+Hooks.once("init", function() {
+  registerSettings();
+  CONFIG.GAMEBOOKS = GAMEBOOKS;
+  CONFIG.GAMEBOOKS.permittedActorPaths = permittedActorPaths;
+  registerLogEntryActorPaths(["system.description", "system.notedParagraph"]);
+
+  for (const docCls of Object.values(documents)) {
+    if (!docCls.documentName)
+      continue;
+    CONFIG[docCls.documentName].documentClass = docCls;
+  }
+
+  CONFIG.Dice.rolls.push(documents.GamebookRoll);
+  CONFIG.ui.combat = GamebooksCombatTracker;
+
+  Object.assign(CONFIG.Actor.dataModels, dataModels.Actor.config);
+  Object.assign(CONFIG.Combatant.dataModels, dataModels.Combatant.config);
+  Object.assign(CONFIG.Item.dataModels, dataModels.Item.config);
+
+  // Document Sheets
+  foundry.documents.collections.Actors.registerSheet(systemId, apps.Actor.GamebooksActorSheet, {
+    makeDefault: true, label: "GAMEBOOKS.Sheets.Labels.ActorSheet",
+  });
+  foundry.documents.collections.Items.registerSheet(systemId, apps.Item.GamebookItemSheet, {
+    makeDefault: true, label: "GAMEBOOKS.Sheets.Labels.ItemSheet",
+  });
+  foundry.documents.collections.Items.registerSheet(systemId, apps.Item.LogEntryItemSheet, {
+    makeDefault: true, label: "GAMEBOOKS.Sheets.Labels.ItemSheet",
+    types: ["logEntry"]
+  });
+
+  documents.GamebookRoll.registerChatCommand();
+});
+
+Hooks.once("ready", function() {
+  updateDebugClass(game.settings.get(systemId, "debug"));
+});
+
+registerHandlebarsHelpers();

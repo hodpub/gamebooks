@@ -1,0 +1,5 @@
+<ol class="combat-tracker plain">
+  {{#each turns}}
+  {{> (lookup this "rowTemplate") }}
+  {{/each}}
+</ol>

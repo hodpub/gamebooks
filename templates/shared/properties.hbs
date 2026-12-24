@@ -1,0 +1,26 @@
+<section class="standard-form tab scrollable {{tab.cssClass}}" data-group="primary" data-tab="properties">
+  {{#each fields}}
+    {{#if fieldset}}
+      <fieldset>
+        <legend>{{localize legend}}</legend>
+        {{#each fields}}
+          {{#if (eq ../name "health")}}
+            {{formGroup field value=value localize=true stacked=true type="number"}}
+          {{else}}
+            {{formGroup field value=value localize=true stacked=true}}
+          {{/if}}
+        {{/each}}
+      </fieldset>
+    {{else}}
+      {{#if (eq outer.field.name "itemButtons")}}
+        {{formGroup outer.field value=outer.value localize=true hidden=outer.hidden stacked=true elementType="code-mirror" language="html"}}
+        <div class="form-group stacked">
+          <label>{{localize "COMMON.Preview"}}</label>
+          <div class="form-fields item-custom-actions" inert>{{{outer.enriched}}}</div>
+        </div>
+      {{else}}
+        {{formGroup outer.field value=outer.value localize=true enriched=outer.enriched toggled=outer.toggled hidden=outer.hidden stacked=true}}
+      {{/if}}
+    {{/if}}
+  {{/each}}
+</section>

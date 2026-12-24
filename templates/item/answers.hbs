@@ -1,0 +1,22 @@
+{{! Items Tab }}
+<section class="tab scrollable {{tab.cssClass}}" data-group="primary" data-tab="answers">
+  <div class="form-group">
+    <label>
+      <a class='answer-create' data-action='createAnswer' data-origin="{{@root.item.uuid}}">
+        <i class='fas fa-plus'></i>
+        {{localize 'DOCUMENT.New' type=(localize "GAMEBOOKS.Item.logEntry.FIELDS.answers.legend")}}
+      </a>
+    </label>
+  </div>
+  {{#each system.answers as | answer |}}
+  <fieldset>
+    <legend>{{localize "GAMEBOOKS.Item.logEntry.FIELDS.answers.legend"}} {{inc @index}} [<a class='effect-control'
+        data-action='deleteAnswer' data-answer-id="{{@key}}"
+        data-tooltip='{{localize "DOCUMENT.Delete" type=(localize "GAMEBOOKS.Item.logEntry.FIELDS.answers.legend")}}'>
+        <i class='fas fa-trash'></i>
+      </a>]</legend>
+    {{formGroup answer.schema.fields.target value=answer.target localize=true stacked=true name=(getTypedObjectFieldName answer.schema.fields.target @key)}}
+    {{formGroup answer.schema.fields.text value=answer.text localize=true name=(getTypedObjectFieldName answer.schema.fields.text @key)}}
+  </fieldset>
+  {{/each}}
+</section>

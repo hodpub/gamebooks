@@ -1,0 +1,23 @@
+.chat-message {
+  .dice-result.roll-under {
+    i.fa-arrow-circle-up {
+      display: none;
+    }
+
+    .roll.die.min {
+      color: #18520b;
+      filter: sepia(0.5) hue-rotate(60deg);
+    }
+
+    .roll.die.max {
+      color: #aa0200;
+      filter: sepia(0.5) hue-rotate(-60deg);
+    }
+  }
+
+  .dice-result.roll-higher {
+    i.fa-arrow-circle-down {
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "workbench.colorCustomizations": {
+    "activityBar.background": "#ea8215",
+    "activityBar.foreground": "#000",
+    "activityBar.inactiveForeground": "#FFF",
+  },
+  "i18n-ally.localesPaths": [
+    "lang"
+  ],
+  "i18n-ally.sourceLanguage": "en",
+  "i18n-ally.keystyle": "nested",
+  "editor.tabSize": 2,
+  "[python]": {
+    "editor.tabSize": 4
+  },
+  "editor.insertSpaces": true,
+  "liveSassCompile.settings.formats": [
+    {
+      "extensionName": ".css",
+      "format": "expanded",
+      "savePath": "/css"
+    }
+  ],
+  "[javascript]": {
+    "editor.defaultFormatter": "vscode.typescript-language-features",
+    "editor.wordWrap": "wordWrapColumn",
+    "editor.wordWrapColumn": 125,
+    "editor.rulers": [
+      {
+        "column": 125,
+        "color": "#ff00265f"
+      }
+    ]
+  },
+  "[json]": {
+    "editor.defaultFormatter": "vscode.json-language-features"
+  },
+  "css.format.spaceAroundSelectorSeparator": true,
+  "css.lint.duplicateProperties": "warning",
+  "css.lint.zeroUnits": "warning",
+  "editor.formatOnSave": false,
+  "editor.formatOnSaveMode": "modifications",
+  "files.trimTrailingWhitespace": true,
+  "js/ts.format.insertSpaceAfterFunctionKeywordForAnonymousFunctions": false,
+  "js/ts.format.insertSpaceAfterOpeningAndBeforeClosingEmptyBraces": false,
+  "js/ts.format.insertSpaceAfterOpeningAndBeforeClosingNonemptyBraces": true,
+  "js/ts.updateImportsOnFileMove.enabled": "always",
+  "js/ts.format.insertSpaceAfterCommaDelimiter": true,
+  "js/ts.format.insertSpaceAfterKeywordsInControlFlowStatements": true,
+  "js/ts.suggest.enabled": true,
+  // "html.format.wrapLineLength": 100,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "always"
+  },
+  "js/ts.format.semicolons": "insert",
+  "js/ts.preferences.quoteStyle": "double"
+}

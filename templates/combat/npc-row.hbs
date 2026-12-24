@@ -1,0 +1,51 @@
+<li class="combatant {{css}}" data-combatant-id="{{id}}" data-action="activateCombatant">
+  <img class="token-image" src="{{img}}" alt="{{name}}" loading="lazy">
+
+  <div class="token-name">
+    <strong class="name">{{name}}</strong>
+    <div class="combatant-controls">
+      {{> "systems/gamebooks/templates/combat/native-controls.hbs"}}
+      <button type="button" class="inline-control combatant-control icon fa-solid fa-bullseye gamebooks-target {{#if isTargeted}}active{{/if}}"
+          data-action="targetGamebooksNpc" aria-label="{{localize "GAMEBOOKS.Combat.Target"}}"
+          aria-pressed="{{isTargeted}}"></button>
+      {{#if @root.user.isGM}}
+      <button type="button" class="inline-control combatant-control icon fa-solid fa-dice-d6"
+          data-action="attackGamebooksNpc" aria-label="{{localize "GAMEBOOKS.Combat.Attack"}}"
+          {{#unless isActiveTurn}}disabled{{/unless}}></button>
+      {{/if}}
+      <div class="token-effects" data-tooltip-html="{{ effects.tooltip }}">
+        {{#each effects.icons}}
+        <img class="token-effect" src="{{ img }}" alt="{{ name }}">
+        {{/each}}
+      </div>
+    </div>
+    <div class="gamebooks-combatant-stats">
+      <span><span>{{localize "GAMEBOOKS.Actor.base.FIELDS.health.label"}}</span><strong>{{system.health.value}}/{{system.health.max}}</strong></span>
+      <span><span>{{localize "GAMEBOOKS.Actor.simonBirksNpc.FIELDS.speed.label"}}</span><strong>{{system.speed}}</strong></span>
+      <span><span>{{localize "GAMEBOOKS.Actor.simonBirksNpc.FIELDS.accuracy.label"}}</span><strong>{{system.accuracy}}</strong></span>
+      <span><span>{{localize "GAMEBOOKS.Actor.simonBirksNpc.FIELDS.damage.label"}}</span><strong>{{system.damage}}</strong></span>
+    </div>
+  </div>
+
+  {{#if resource includeZero=true}}
+  <div class="token-resource"><span class="resource">{{resource}}</span></div>
+  {{/if}}
+
+  {{#unless @root.gamebooksCombat}}
+  <div class="token-initiative">
+    {{#if initiative includeZero=true}}
+    {{#if @root.hasDecimals}}
+    <span>{{initiative}}</span>
+    {{else}}
+    <input type="text" class="initiative-input" inputmode="numeric" pattern="^[+=\-]?\d*" value="{{initiative}}"
+       aria-label="{{localize "COMBATANT.FIELDS.initiative.label"}}"
+       {{#unless @root.user.isGM}}readonly{{/unless}}>
+    {{/if}}
+    {{else if isOwner}}
+    <button type="button" class="combatant-control roll" data-action="rollInitiative" data-tooltip
+        aria-label="{{localize "COMBAT.InitiativeRoll"}}"
+        style="--initiative-icon: url('{{@root.initiativeIcon.icon}}'); --initiative-icon-hover: url('{{@root.initiativeIcon.hover}}');"></button>
+    {{/if}}
+  </div>
+  {{/unless}}
+</li>

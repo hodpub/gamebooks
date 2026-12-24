@@ -1,0 +1,261 @@
+.application.sheet.gamebooks {
+  max-height: 90%;
+
+  &.actor,
+  &.item {
+    .window-content {
+      padding-top: 0;
+    }
+  }
+
+  .sheet-header {
+    img {
+      border: none;
+      flex: 0 0 100px;
+      object-fit: contain;
+    }
+
+    input[name="name"] {
+      height: 2.5em;
+      font-size: 2rem;
+    }
+  }
+
+  &.actor {
+    .window-content {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-rows: auto auto minmax(0, 1fr);
+      column-gap: 1rem;
+      min-height: 0;
+    }
+
+    &.gamebooks-npc {
+      width: 600px;
+
+      .window-content {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .gamebooks-log-entries {
+        display: none;
+      }
+    }
+
+    .sheet-header,
+    .sheet-tabs,
+    .tab[data-group="primary"] {
+      grid-column: 1;
+      min-width: 0;
+    }
+
+    .sheet-header {
+      grid-row: 1;
+    }
+
+    .sheet-tabs {
+      grid-row: 2;
+    }
+
+    .tab[data-group="primary"] {
+      grid-row: 3;
+      min-height: 0;
+      overflow: auto;
+    }
+
+    .gamebooks-log-entries {
+      grid-column: 2;
+      grid-row: 1 / -1;
+      min-width: 0;
+      min-height: 0;
+      overflow: auto;
+      border-left: 1px solid var(--color-border-light-primary);
+      padding: 1rem;
+
+      .log-entry-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        width: 90%;
+        margin: 1rem auto 0;
+        align-items: center;
+
+        hr {
+          width: 40%;
+        }
+
+        a {
+          min-width: 40%;
+          align-items: center;
+          background: light-dark(var(--color-light-4), var(--color-dark-6));
+          border: 1px solid currentColor;
+          box-sizing: border-box;
+          color: inherit;
+          cursor: pointer;
+          display: flex;
+          gap: 0.25rem;
+          padding: 0.5rem;
+          text-decoration: none;
+
+          &:hover:not([aria-disabled="true"]) {
+            background-color: color-mix(in srgb, currentColor 10%, transparent);
+          }
+
+          &[aria-disabled="true"] {
+            cursor: default;
+            opacity: 0.5;
+            pointer-events: none;
+          }
+        }
+      }
+    }
+  }
+
+  .tab {
+    height: 100%;
+    padding-top: 10px;
+  }
+
+  &.item.logEntry .tab[data-tab="properties"].active {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    min-width: 0;
+
+    >.form-group:not(:has(prose-mirror)) {
+      flex: 0 0 auto;
+    }
+
+    >.form-group:has(prose-mirror) {
+      display: block;
+      flex: 0 0 auto;
+      min-height: 0;
+      min-width: 0;
+      width: 100%;
+
+      >.form-fields {
+        display: block;
+        flex: 0 0 auto;
+        height: max-content;
+        min-width: 0;
+        width: 100%;
+
+        >prose-mirror.editor {
+          display: flex;
+          flex-direction: column;
+          flex: none;
+          height: max-content !important;
+          min-height: 0;
+          min-width: 0;
+          width: 100%;
+
+          .editor-content {
+            position: relative;
+            inset: auto;
+            flex: none;
+            height: max-content;
+            overflow-y: visible;
+          }
+        }
+      }
+    }
+
+  }
+
+  &.item.logEntry .tab[data-tab="actions"] .log-actions {
+    align-items: end;
+    display: grid;
+    gap: 0.5rem;
+    grid-template-columns: minmax(0, 1fr) 7rem auto;
+
+    .form-group {
+      min-width: 0;
+    }
+  }
+
+  .tab[data-tab="items"] {
+    gap: var(--spacer-4);
+
+    ul {
+      list-style: none;
+      padding-left: 0px;
+      margin: 0;
+    }
+
+    .itemHeader {
+      border-bottom: 1px solid var(--color-border-light-primary);
+
+      .type-label {
+        font-size: 20px;
+      }
+
+      .document-controls {
+        flex: 0 0 225px;
+        text-align: right;
+      }
+    }
+
+    .item {
+      img {
+        border: none;
+        flex: 0 0 30px;
+        padding-right: 5px;
+      }
+
+      .document-controls {
+        flex: 0 0 100px;
+        text-align: right;
+      }
+    }
+  }
+
+  .tab[data-tab="effects"] {
+    ul {
+      list-style: none;
+      padding-left: 5px;
+      margin-top: 0;
+      margin-bottom: 0;
+    }
+
+    .effects-header {
+      font-size: 16px;
+      border-bottom: 1px solid var(--color-border-light-primary);
+
+      .document-controls {
+        flex: 0 0 100px;
+      }
+    }
+
+    .effect {
+      .effect-label {
+        img {
+          border: none;
+          flex: 0 0 30px;
+          padding-right: 5px;
+        }
+
+        .effect-name {
+          line-height: 24px;
+        }
+      }
+
+      .effect-duration {
+        flex: 0 0 130px;
+      }
+
+      .document-controls {
+        flex: 0 0 80px;
+      }
+    }
+
+    .effect-label {
+      flex: 2;
+    }
+  }
+
+  .tab[data-tab="actions"] {
+    .form-group a {
+      flex: 0;
+    }
+  }
+}

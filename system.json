@@ -1,0 +1,98 @@
+{
+  "id": "gamebooks",
+  "title": "Gamebooks",
+  "description": "A generic system to play gamebooks. Does not have actor implementations, as each game book have their own. For commercial usage, please contact Hod Publishing.",
+  "version": "0.1.1",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14"
+  },
+  "authors": [
+    {
+      "name": "Cussa Mitre [Hod Publishing]",
+      "url": "https://hodpub.com/",
+      "discord": "CussaMitre"
+    }
+  ],
+  "url": "https://github.com/hodpub/gamebooks",
+  "license": "LICENSE.txt",
+  "readme": "README.md",
+  "bugs": "https://github.com/hodpub/gamebooks/issues",
+  "changelog": "CHANGELOG.md",
+  "media": [
+    {
+      "type": "setup",
+      "url": "systems/gamebooks/assets/gamebooks.webp",
+      "thumbnail": "systems/gamebooks/assets/gamebooks.webp"
+    }
+  ],
+  "esmodules": [
+    "system/gamebooks.mjs"
+  ],
+  "styles": [
+    "css/gamebooks.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "packs": [],
+  "packFolders": [],
+  "socket": false,
+  "manifest": "https://github.com/hodpub/gamebooks/releases/latest/download/system.json",
+  "download": "https://github.com/hodpub/gamebooks/releases/latest/download/system.zip",
+  "background": "systems/gamebooks/assets/gamebooks.webp",
+  "grid": {
+    "type": 1,
+    "distance": 1,
+    "units": "m",
+    "diagonals": 0
+  },
+  "documentTypes": {
+    "Actor": {
+      "generic": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "simonBirksNpc": {
+        "htmlFields": [
+          "description"
+        ]
+      }
+    },
+    "Combatant": {
+      "simonBirksNpc": {}
+    },
+    "Item": {
+      "logEntry": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "equipment": {
+        "htmlFields": [
+          "description"
+        ]
+      }
+    }
+  },
+  "flags": {
+    "hotReload": {
+      "extensions": [
+        "css",
+        "html",
+        "hbs",
+        "json"
+      ],
+      "paths": [
+        "css",
+        "lang",
+        "templates"
+      ]
+    }
+  }
+}

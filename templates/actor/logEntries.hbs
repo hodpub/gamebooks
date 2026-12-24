@@ -1,0 +1,37 @@
+<section class="standard-form scrollable gamebooks-log-entries" data-tab="logEntries">
+  {{#each logEntries as |logEntry|}}
+    <div class="entry" data-item-id="{{logEntry.entry.id}}" data-document-class="Item">
+      <h1>{{logEntry.entry.name}}</h1>
+      <div class="log-entry-description">{{{logEntry.entry.system.description}}}</div>
+      {{#if logEntry.hasActions}}
+        <div class="log-entry-actions">
+          {{#each logEntry.supplies as |supply|}}
+            {{#if supply.available}}
+              <a class="supply-action" data-action="collectSupply" data-item-uuid="{{supply.itemUuid}}"><i class="fas fa-box-open"></i> {{localize "GAMEBOOKS.Sheets.CollectSupply" quantity=supply.quantity item=supply.name}}</a>
+            {{else}}
+              <a class="supply-action disabled" aria-disabled="true" data-tooltip="{{supply.itemUuid}}"><i class="fas fa-box-open"></i> {{supply.name}}</a>
+            {{/if}}
+          {{/each}}
+          {{#if logEntry.hasEncounter}}
+            <a class="encounter-action" data-action="startCombat"><i class="fas fa-dice-d20"></i> {{localize "GAMEBOOKS.Sheets.StartCombat"}}</a>
+          {{/if}}
+          <hr />
+        </div>
+      {{/if}}
+      {{#each logEntry.entry.system.answers as |answer|}}
+        <div class="answer {{answer.cssClass}}{{#unless @root.canProgress}} disabled{{/unless}}" {{#unless
+          @root.canProgress}}aria-disabled="true" {{/unless}} {{#if @root.canProgress}}{{#unless
+          ../entry.system.resolved}}{{#unless answer.selected}} data-action="turnTo" data-answer-id="{{answer._id}}"
+          {{/unless}}{{/unless}}{{/if}}>{{{answer.text}}}</div>
+      {{/each}}
+      {{#if @root.gamebooksDebug}}
+        <p class="centered">
+          <a class="item-control item-delete" title="{{localize 'DOCUMENT.Delete' type=logEntry.entry.name}}" data-action="deleteDoc">
+            <i class="fas fa-trash"></i>
+          </a>
+        </p>
+      {{/if}}
+    </div>
+    <hr>
+  {{/each}}
+</section>
