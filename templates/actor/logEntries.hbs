@@ -22,7 +22,7 @@
         <div class="answer {{answer.cssClass}}{{#unless @root.canProgress}} disabled{{/unless}}" {{#unless
           @root.canProgress}}aria-disabled="true" {{/unless}} {{#if @root.canProgress}}{{#unless
           ../entry.system.resolved}}{{#unless answer.selected}} data-action="turnTo" data-answer-id="{{answer._id}}"
-          {{/unless}}{{/unless}}{{/if}}>{{{answer.text}}}</div>
+          {{/unless}}{{/unless}}{{/if}}>{{{answer.fullText}}}</div>
       {{/each}}
       {{#if @root.gamebooksDebug}}
         <p class="centered">

@@ -60,6 +60,7 @@
       "MissingSupplyItem": "Missing supply Item",
       "StartCombat": "FIGHT!",
       "CarryingLimit": "Cannot collect {item}: carrying {weight} of {limit} weight points. Discard something first.",
+      "TurnTo": "Turn to <strong>{target}</strong>",
       "Labels": {
         "ActorSheet": "Default Gamebooks Actor Sheet",
         "ItemSheet": "Default Gamebooks Item Sheet"

@@ -13,13 +13,21 @@ export default class LogEntryAnswer extends foundry.abstract.DataModel {
     };
   }
 
-  get cssClass(){
+  get cssClass() {
     if (this.selected)
       return "selected";
     if (this.parent.resolved)
       return "unselected";
 
     return "rollable";
+  }
+
+  get fullText() {
+    const turnTo = _loc("GAMEBOOKS.Sheets.TurnTo", { target: fromUuidSync(this.target).name });
+    if (!this.text)
+      return turnTo;
+
+    return `<span class="answer-turn">${turnTo}</span>${this.text}`;
   }
 
   static #TYPES;
