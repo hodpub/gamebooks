@@ -36,10 +36,15 @@ export default class SimonBirksWeapon extends Equipment {
     return this.quantity;
   }
 
+  /** Whether this weapon is available for an ordinary combat attack. */
+  get canAttack() {
+    return true;
+  }
+
   /** Resolve an embedded weapon attack during its owner's active turn. */
   async attack(attacker, defender) {
     const weapon = this.parent;
-    if (!weapon || weapon.parent !== attacker?.actor || !attacker.actor?.isOwner ||
+    if (!this.canAttack || !weapon || weapon.parent !== attacker?.actor || !attacker.actor?.isOwner ||
       !attacker.combat || defender?.combat !== attacker.combat ||
       getNpcTarget(attacker.combat) !== defender || defender.isDefeated ||
       (defender.actor?.system ?? defender.system)?.health?.value <= 0)
@@ -121,7 +126,7 @@ export default class SimonBirksWeapon extends Equipment {
         ui.notifications.error(game.i18n.localize("GAMEBOOKS.Combat.PostAttackFailed"));
       }
       return true;
-    });
+    }, { onRoundEnd: this.onRoundEnd?.bind(this) });
   }
 
   /** Extend a resolved attack with book-specific effects. */

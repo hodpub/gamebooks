@@ -47,7 +47,7 @@ export class GamebooksCombatTracker extends CoreCombatTracker {
 
       if (combatant.actor?.uuid === combat.getFlag(game.system.id, "adventurerUuid")) {
         turn.weapons = combatant.actor.items
-          .filter(item => item.system instanceof SimonBirksWeapon)
+          .filter(item => item.system instanceof SimonBirksWeapon && item.system.canAttack)
           .map(item => ({
             id: item.id, name: item.name, img: item.img,
             ammunition: item.system.ammunition,
