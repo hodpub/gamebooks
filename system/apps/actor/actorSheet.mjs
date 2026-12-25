@@ -433,7 +433,8 @@ export class GamebooksActorSheet extends api.HandlebarsApplicationMixin(sheets.A
     const npcUuids = logEntry?.system.encounter;
     if (!npcUuids?.size) return;
     try {
-      const combat = await createNpcEncounter(this.actor, [...npcUuids], logEntry);
+      const prepareNpcCombatant = this.actor.system.prepareNpcCombatant?.bind(this.actor.system);
+      const combat = await createNpcEncounter(this.actor, [...npcUuids], logEntry, { prepareNpcCombatant });
       if (!combat?.started) throw new Error("Encounter Combat did not start.");
       ui.combat.activate();
       try {
