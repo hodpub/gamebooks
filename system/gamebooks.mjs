@@ -6,7 +6,7 @@ import * as helpers from "./helpers/_module.mjs";
 import { systemId } from "./config/contants.mjs";
 import registerHandlebarsHelpers from "./helpers/handlebars.mjs";
 import { GamebooksCombatTracker } from "./apps/combat/combat-tracker.mjs";
-import { configureRolls, registerSettings, updateDebugClass } from "./config/settings.mjs";
+import { configureCombatTracker, configureRolls, registerSettings, updateDebugClass } from "./config/settings.mjs";
 
 const permittedActorPaths = new Set();
 
@@ -64,8 +64,9 @@ Hooks.once("init", function() {
   documents.GamebookRoll.registerChatCommand();
 });
 
-Hooks.once("ready", function() {
+Hooks.once("ready", async function() {
   updateDebugClass(game.settings.get(systemId, "debug"));
+  await configureCombatTracker();
 });
 
 registerHandlebarsHelpers();

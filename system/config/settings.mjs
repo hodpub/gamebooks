@@ -29,6 +29,13 @@ export function updateDebugClass(enabled) {
   document.body.classList.toggle("gamebooks-debug", enabled);
 }
 
+/** Enable defeated-turn skipping for Gamebooks worlds. */
+export async function configureCombatTracker() {
+  const setting = game.settings.get("core", "combatTrackerConfig");
+  if (!setting.skipDefeated)
+    await game.settings.set("core", "combatTrackerConfig", { ...setting, skipDefeated: true });
+}
+
 export function registerSettings() {
   game.settings.register(systemId, "debug", {
     name: "GAMEBOOKS.Settings.debug.Name",
