@@ -12,8 +12,8 @@ export default class LogEntry extends BaseItem {
 
   /** @inheritdoc */
   static LOCALIZATION_PREFIXES = [
-    super.LOCALIZATION_PREFIXES,
-    "GAMEBOOKS.Item.logEntry"
+    ...super.LOCALIZATION_PREFIXES,
+    "GAMEBOOKS.Item.logEntry",
   ];
 
   static DEFAULT_ICON = systemPath("assets/icons/logEntry.svg");
@@ -209,6 +209,10 @@ export default class LogEntry extends BaseItem {
           errors.push(`${operation} ${path}: value and stored target must be numbers.`);
         }
       }
+    }
+    if (typeof update["system.health.value"] === "number") {
+      const max = item.actor.system.health.max;
+      update["system.health.value"] = Math.max(0, Math.min(max, update["system.health.value"]));
     }
     const pending = Object.fromEntries(Object.entries(update).filter(([path, value]) =>
       !Object.is(foundry.utils.getProperty(stored, path), value)));
