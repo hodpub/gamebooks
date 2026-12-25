@@ -34,9 +34,21 @@ export default class BaseActor extends foundry.abstract.TypeDataModel {
     let weight = 0;
     for (const item of this.parent.items) {
       if (item.system instanceof Equipment)
-        weight += item.system.weight * item.system.quantity;
+        weight += this.countedWeight(item);
     }
     this.carriedWeight = weight;
+  }
+
+  get carryingLimit() {
+    return 40;
+  }
+
+  countedWeight(item, quantity = item.system.quantity ?? 1) {
+    return (item.system.weight ?? 0) * quantity;
+  }
+
+  canCarry(item, quantity) {
+    return this.carriedWeight + this.countedWeight(item, quantity) <= this.carryingLimit;
   }
 
   /** Starting values and limits that a book may override. */

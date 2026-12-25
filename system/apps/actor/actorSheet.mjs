@@ -172,7 +172,6 @@ export class GamebooksActorSheet extends api.HandlebarsApplicationMixin(sheets.A
         break;
       case "items":
         context.itemTypes = this._getItems();
-        context.carryingLimit = this.carryingLimit;
         context.showCarriedWeight = Number.isFinite(this.actor.system.carriedWeight);
         context.tab = context.tabs[partId];
         break;
@@ -487,11 +486,6 @@ export class GamebooksActorSheet extends api.HandlebarsApplicationMixin(sheets.A
     });
   }
 
-  /** The maximum weight carried by this book's adventurer. */
-  get carryingLimit() {
-    return 40;
-  }
-
   static async _collectSupply(event, target) {
     event.preventDefault();
     if (this.actor.system.isAlive === false) return;
@@ -519,11 +513,11 @@ export class GamebooksActorSheet extends api.HandlebarsApplicationMixin(sheets.A
         return;
       }
       const weight = this.actor.system.carriedWeight;
-      if (field === "quantity" && weight + (source.system.weight ?? 0) * offer.quantity > this.carryingLimit) {
+      if (field === "quantity" && !this.actor.system.canCarry(source, offer.quantity)) {
         ui.notifications.warn(game.i18n.format("GAMEBOOKS.Sheets.CarryingLimit", {
           item: source.name,
           weight,
-          limit: this.carryingLimit,
+          limit: this.actor.system.carryingLimit,
         }));
         return;
       }
