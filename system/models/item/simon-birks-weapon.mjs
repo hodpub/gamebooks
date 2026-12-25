@@ -23,15 +23,15 @@ export default class SimonBirksWeapon extends Equipment {
     const schema = super.defineSchema();
 
     schema.requiresAttackRoll = new fields.BooleanField({ initial: true });
-    schema.fixedDamage = new fields.NumberField({ integer: true, min: 0 });
+    schema.fixedDamage = new fields.NumberField({ integer: true, min: 0, initial: null });
     schema.variableDamage = new fields.DocumentUUIDField();
-    schema.ammunition = new fields.NumberField({ integer: true, min: 0 });
+    schema.ammunition = new fields.NumberField({ integer: true, min: 0, initial: null });
 
     return schema;
   }
 
   get quantityToShow() {
-    if (this.ammunition !== null)
+    if (this.ammunition != null)
       return this.ammunition;
     return this.quantity;
   }
@@ -46,12 +46,12 @@ export default class SimonBirksWeapon extends Equipment {
       return false;
 
     return runCombatantAction(attacker, async () => {
-      if (this.ammunition !== null && this.ammunition <= 0) {
+      if (this.ammunition != null && this.ammunition <= 0) {
         ui.notifications.warn(game.i18n.localize("GAMEBOOKS.Combat.NoAmmunition"));
         return false;
       }
-      if ((this.requiresAttackRoll && this.fixedDamage === null) ||
-        (this.fixedDamage === null && !this.variableDamage)) {
+      if ((this.requiresAttackRoll && this.fixedDamage == null) ||
+        (this.fixedDamage == null && !this.variableDamage)) {
         ui.notifications.error(game.i18n.localize("GAMEBOOKS.Combat.NoDamageRule"));
         return false;
       }
@@ -111,7 +111,7 @@ export default class SimonBirksWeapon extends Equipment {
       if (isSourceNpc && (defender.isDefeated || defender.system.health.value === 0))
         await finishNpcEncounter(attacker.combat);
 
-      if (this.ammunition !== null)
+      if (this.ammunition != null)
         await weapon.update({ "system.ammunition": this.ammunition - 1 });
       try {
         await this.postAttack(attacker, defender, { damage, outrightKill, hit: damage > 0 });
