@@ -92,6 +92,7 @@ export default class LogEntry extends BaseItem {
       data.flags ??= {};
       data.flags.core ??= {};
       data.flags.core.sourceId ??= source.uuid;
+      await actor.system.prepareLogEntryData?.(data);
       const updated = await item.update({
         "system.resolved": true,
         [`system.answers.${answer._id}.selected`]: true,

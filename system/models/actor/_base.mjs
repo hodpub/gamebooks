@@ -51,6 +51,11 @@ export default class BaseActor extends foundry.abstract.TypeDataModel {
     return this.carriedWeight + this.countedWeight(item, quantity) <= this.carryingLimit;
   }
 
+  /** Let an Actor adjust an incoming attack before resolution. */
+  attacked({ damage }) {
+    return { damage };
+  }
+
   /** Starting values and limits that a book may override. */
   static get healthOptions() {
     return { value: {}, max: {} };

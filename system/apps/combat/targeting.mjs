@@ -1,11 +1,12 @@
 import { systemId } from "../../config/contants.mjs";
 import BaseNPC from "../../models/actor/_base-npc.mjs";
+import SimonBirksNPCCombatant from "../../models/combatant/simon-birks-npc.mjs";
 
-/** Identify linked and tokenless NPC combatants by their Actor model. */
+/** Identify linked and tokenless NPC combatants by their current model. */
 export function isNpcCombatant(combatant) {
   if (!combatant) return false;
   return combatant.actor?.system instanceof BaseNPC ||
-    CONFIG.Actor.dataModels[combatant.type]?.prototype instanceof BaseNPC;
+    combatant.system instanceof SimonBirksNPCCombatant;
 }
 
 function isLivingNpc(combatant) {

@@ -34,6 +34,7 @@ export class GamebooksCombatTracker extends CoreCombatTracker {
 
     context.gamebooksCombat = combat.started && !!combat.getFlag(game.system.id, "adventurerUuid");
     const selectedNpcId = getNpcTarget(combat)?.id;
+    const customRows = new Set();
     for (const turn of context.turns) {
       turn.rowTemplate = STANDARD_ROW;
       const combatant = combat.combatants.get(turn.id);
@@ -56,12 +57,13 @@ export class GamebooksCombatTracker extends CoreCombatTracker {
         turn.rowTemplate = ADVENTURER_ROW;
       }
       else {
-        const sourceUuid = isNpc ? combatant.getFlag(game.system.id, "sourceActorUuid") : null;
-        const sourceActor = sourceUuid ? await fromUuid(sourceUuid) : null;
-        turn.rowTemplate = sourceActor?.system?.combatTrackerRowTemplate ??
-          (isNpc ? NPC_ROW : STANDARD_ROW);
+        const customRow = isNpc ? turn.system?.combatTrackerRowTemplate : null;
+        turn.rowTemplate = customRow ?? (isNpc ? NPC_ROW : STANDARD_ROW);
+        if (customRow) customRows.add(customRow);
       }
     }
+    if (customRows.size)
+      await foundry.applications.handlebars.loadTemplates([...customRows]);
   }
 
   static async _onTargetNpc(event, target) {

@@ -1,9 +1,8 @@
 import Equipment from "./equipment.mjs";
 import { runCombatantAction } from "../../apps/combat/turn-flow.mjs";
-import { resolveNpcSource } from "../../apps/combat/source-actor.mjs";
+import { resolveAttack } from "../../apps/combat/resolve-attack.mjs";
 import { finishNpcEncounter } from "../../apps/combat/encounter.mjs";
 import { getNpcTarget } from "../../apps/combat/targeting.mjs";
-import { systemId } from "../../config/contants.mjs";
 
 function tableDamage(result, remainingHealth) {
   const name = result?.name?.trim();
@@ -62,9 +61,6 @@ export default class SimonBirksWeapon extends Equipment {
       }
 
       const defenderStats = defender.actor?.system ?? defender.system;
-      const isSourceNpc = !!defender.getFlag?.(systemId, "sourceActorUuid");
-      const source = isSourceNpc ? await resolveNpcSource(defender, "attacked") : null;
-      if (isSourceNpc && !source) return false;
 
       let roll;
       let damage = 0;
@@ -93,33 +89,23 @@ export default class SimonBirksWeapon extends Equipment {
         return false;
       }
 
-      const health = Math.max(0, defenderStats.health.value - damage);
-      const key = outrightKill ? "OutrightKill" : damage === 0 ? "Miss" : health === 0 ? "Kill" : "Hit";
-      const flavor = game.i18n.format(`GAMEBOOKS.Combat.${key}`, {
-        attacker: attacker.name, defender: defender.name, damage,
+      const outcome = await resolveAttack({
+        attacker,
+        defender,
+        roll,
+        damage,
+        outrightKill,
       });
-      if (roll) {
-        const message = await roll.toMessage({
-          speaker: ChatMessage.getSpeaker({ actor: attacker.actor, token: attacker.token }), flavor,
-        });
-        await gamebooks.helpers.utils.waitForDice(message.id);
-      }
-      else
-        await ChatMessage.create({ content: flavor });
-
-      if (damage > 0) {
-        if (isSourceNpc)
-          await source.attacked(defender, damage);
-        else
-          await defender.actor.update({ "system.health.value": health });
-      }
-      if (isSourceNpc && (defender.isDefeated || defender.system.health.value === 0))
-        await finishNpcEncounter(attacker.combat);
+      if (!outcome) return false;
+      const combatFinished = outcome.defeated && await finishNpcEncounter(attacker.combat);
 
       if (this.ammunition != null)
         await weapon.update({ "system.ammunition": this.ammunition - 1 });
       try {
-        await this.postAttack(attacker, defender, { damage, outrightKill, hit: damage > 0 });
+        await this.postAttack(attacker, defender, {
+          damage: outcome.damage, outrightKill: outcome.outrightKill, hit: outcome.damage > 0,
+          combatFinished,
+        });
       }
       catch (error) {
         console.error("Post-attack effect failed.", error);

@@ -3,7 +3,7 @@ import BaseNPC from "../../models/actor/_base-npc.mjs";
 import { isNpcCombatant } from "./targeting.mjs";
 
 /** Create and start an ordinary encounter from NPC Actor templates. */
-export async function createNpcEncounter(adventurer, npcUuids, logEntry, { prepareNpcCombatant } = {}) {
+export async function createNpcEncounter(adventurer, npcUuids, { prepareNpcCombatant } = {}) {
   if (!adventurer?.id || !Number.isFinite(adventurer.system?.initiative))
     throw new TypeError("An adventurer with a finite model initiative is required.");
   if (!Array.isArray(npcUuids) || npcUuids.length === 0)
@@ -29,7 +29,6 @@ export async function createNpcEncounter(adventurer, npcUuids, logEntry, { prepa
       img: npc.img,
       initiative: npc.system.initiative,
       system,
-      flags: { [systemId]: { sourceActorUuid: npc.uuid } },
     };
     if (prepareNpcCombatant) {
       const adjusted = await prepareNpcCombatant(data, npc, index);
@@ -45,8 +44,6 @@ export async function createNpcEncounter(adventurer, npcUuids, logEntry, { prepa
     flags: {
       [systemId]: {
         adventurerUuid: adventurer.uuid,
-        logEntryUuid: logEntry?.uuid ?? null,
-        logEntrySourceUuid: logEntry?.getFlag("core", "sourceId") ?? null,
       },
     },
   });

@@ -1,12 +1,21 @@
 import { runCombatantAction } from "./turn-flow.mjs";
-import { resolveNpcSource } from "./source-actor.mjs";
+import { resolveAttack } from "./resolve-attack.mjs";
+import { isNpcCombatant } from "./targeting.mjs";
 
-/** Run an NPC source model's attack on its active turn. */
-export async function runNpcAttack(attacker, { onComplete } = {}) {
-  let source;
+/** Run an NPC combatant's attack on its active turn. */
+export async function runNpcAttack(attacker) {
+  const combat = attacker?.combat;
   return runCombatantAction(attacker, async () => {
-    source = await resolveNpcSource(attacker, "attack", { onComplete });
-    if (!source) return true;
-    return source.attack(attacker);
-  }, { onRoundEnd: (combat, round) => source?.onRoundEnd?.(combat, round) });
+    const defenders = combat.combatants.filter(combatant =>
+      combatant.actor && !isNpcCombatant(combatant) &&
+      !combatant.isDefeated && combatant.actor.system.health.value > 0);
+    if (defenders.length !== 1) return false;
+
+    const { roll, damage } = await attacker.system.attack();
+    const outcome = await resolveAttack({ attacker, defender: defenders[0], roll, damage });
+    if (!outcome) return false;
+    if (outcome.defeated)
+      await attacker.system.onDefenderDefeated(combat);
+    return true;
+  }, { onRoundEnd: (combat, round) => attacker.system.onRoundEnd(combat, round) });
 }

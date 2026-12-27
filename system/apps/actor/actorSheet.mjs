@@ -434,7 +434,7 @@ export class GamebooksActorSheet extends api.HandlebarsApplicationMixin(sheets.A
     if (!npcUuids?.size) return;
     try {
       const prepareNpcCombatant = this.actor.system.prepareNpcCombatant?.bind(this.actor.system);
-      const combat = await createNpcEncounter(this.actor, [...npcUuids], logEntry, { prepareNpcCombatant });
+      const combat = await createNpcEncounter(this.actor, [...npcUuids], { prepareNpcCombatant });
       if (!combat?.started) throw new Error("Encounter Combat did not start.");
       ui.combat.activate();
       try {
@@ -472,7 +472,7 @@ export class GamebooksActorSheet extends api.HandlebarsApplicationMixin(sheets.A
     const direction = target.dataset.direction === "o" ? "o" : "u";
     const rollType = gamebooks.documents.GamebookRoll.getRollType(direction);
     const roll = new gamebooks.documents.GamebookRoll(formula, targetNumber, rollType, rollData);
-    await roll.roll();
+    await this._rollTest(roll);
 
     const field = attribute.split(".").reduce(
       (fields, key) => fields?.[key]?.fields ?? fields?.[key],
@@ -485,6 +485,11 @@ export class GamebooksActorSheet extends api.HandlebarsApplicationMixin(sheets.A
       speaker: ChatMessage.getSpeaker({ actor: this.actor }),
       flavor: entry?.type === "logEntry" ? `${label} [Entry ${entry.name}]` : label,
     });
+  }
+
+  /** Roll an ability test, allowing books to apply one-time effects. */
+  async _rollTest(roll) {
+    await roll.roll();
   }
 
   static async _collectSupply(event, target) {
