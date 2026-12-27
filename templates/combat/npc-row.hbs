@@ -8,7 +8,7 @@
       <button type="button" class="inline-control combatant-control icon fa-solid fa-bullseye gamebooks-target {{#if isTargeted}}active{{/if}}"
           data-action="targetGamebooksNpc" aria-label="{{localize "GAMEBOOKS.Combat.Target"}}"
           aria-pressed="{{isTargeted}}"></button>
-      <button type="button" class="inline-control combatant-control icon fa-solid fa-dice-d6"
+      <button type="button" class="inline-control combatant-control icon fa-solid fa-dice-d6 {{#if isActiveTurn}}active{{/if}}"
           data-action="attackGamebooksNpc" aria-label="{{localize "GAMEBOOKS.Combat.Attack"}}"
           {{#unless isActiveTurn}}disabled{{/unless}}></button>
       <div class="token-effects" data-tooltip-html="{{ effects.tooltip }}">

@@ -1,12 +1,12 @@
 import { waitForDice } from "../../helpers/utils.mjs";
 
 /** Report and apply one ordinary Health-damage attack. */
-export async function resolveAttack({ attacker, defender, damage, roll, outrightKill = false }) {
+export async function resolveAttack({ attacker, defender, damage, roll, weapon, outrightKill = false }) {
   const document = defender.actor ?? defender;
   const model = defender.actor?.system ?? defender.system;
 
   const currentHealth = document.system.health.value;
-  const result = await model.attacked({ attacker, defender, damage, currentHealth });
+  const result = await model.attacked({ attacker, defender, damage, currentHealth, weapon });
   if (result === null) return null;
 
   const finalDamage = result.damage;

@@ -94,6 +94,7 @@ export default class SimonBirksWeapon extends Equipment {
         defender,
         roll,
         damage,
+        weapon,
         outrightKill,
       });
       if (!outcome) return false;

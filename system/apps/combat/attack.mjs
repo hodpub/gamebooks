@@ -3,7 +3,7 @@ import { resolveAttack } from "./resolve-attack.mjs";
 import { isNpcCombatant } from "./targeting.mjs";
 
 /** Run an NPC combatant's attack on its active turn. */
-export async function runNpcAttack(attacker) {
+export async function runNpcAttack(attacker, { shouldAdvance } = {}) {
   const combat = attacker?.combat;
   return runCombatantAction(attacker, async () => {
     const defenders = combat.combatants.filter(combatant =>
@@ -17,5 +17,5 @@ export async function runNpcAttack(attacker) {
     if (outcome.defeated)
       await attacker.system.onDefenderDefeated(combat);
     return true;
-  }, { onRoundEnd: (combat, round) => attacker.system.onRoundEnd(combat, round) });
+  }, { shouldAdvance, onRoundEnd: (combat, round) => attacker.system.onRoundEnd(combat, round) });
 }

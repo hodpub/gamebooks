@@ -12,7 +12,7 @@ export function isNpcCombatant(combatant) {
 function isLivingNpc(combatant) {
   if (!isNpcCombatant(combatant) || combatant.isDefeated) return false;
   const health = (combatant.actor?.system ?? combatant.system).health;
-  return health.value > 0;
+  return health == null || health.value > 0;
 }
 
 /** Select a living NPC combatant as the encounter target. */

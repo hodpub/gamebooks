@@ -35,7 +35,7 @@
           {{#if item.system.healing}}
             <a class="item-control item-edit {{#unless item.system.canUseHealing}}disabled{{/unless}}" title="{{localize 'GAMEBOOKS.Sheets.UseHealingItem' item=item.name health=item.system.healing}}" aria-label="{{localize 'GAMEBOOKS.Sheets.UseHealingItem' item=item.name health=item.system.healing}}" {{#if item.system.canUseHealing}}data-action="useHealingItem"{{else}}aria-disabled="true"{{/if}}><i class="fas fa-heart"></i></a>
           {{/if}}
-          <span class="item-custom-actions">{{{item.system.itemButtons}}}</span>
+          <span class="item-custom-actions">{{{lookup @root.itemButtons item.id}}}</span>
           <a class="item-control item-edit"
             title="{{localize 'DOCUMENT.Update' type=item.name}}"
             data-action="viewDoc">

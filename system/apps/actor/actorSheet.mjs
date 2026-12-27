@@ -172,33 +172,40 @@ export class GamebooksActorSheet extends api.HandlebarsApplicationMixin(sheets.A
         break;
       case "items":
         context.itemTypes = this._getItems();
+        context.itemButtons = Object.fromEntries(this.actor.items.map(item => [
+          item.id, this.actor.system.itemButtonsFor?.(item) ?? item.system.itemButtons,
+        ]));
         context.showCarriedWeight = Number.isFinite(this.actor.system.carriedWeight);
         context.tab = context.tabs[partId];
         break;
       case "logEntries":
         context.logEntries = await Promise.all(this.actor.items.filter((item) => item.type === "logEntry")
           .sort((a, b) => a.sort - b.sort)
-          .map(async (entry) => ({
-            entry,
-            hasActions: entry.system.supplies.some(offer => offer.itemUuid) || entry.system.encounter.size > 0,
-            hasEncounter: entry.system.encounter.size > 0,
-            supplies: await Promise.all(entry.system.supplies
-              .map((offer, index) => ({ offer, index }))
-              .filter(({ offer }) => offer.itemUuid)
-              .map(async ({ offer, index }) => {
-                const source = await fromUuid(offer.itemUuid);
-                const field = offer.field ?? "quantity";
-                return {
-                  ...offer,
-                  index,
-                  name: field === "ammunition"
-                    ? game.i18n.localize("GAMEBOOKS.Item.logEntry.FIELDS.supplies.ammunition")
-                    : source?.name || game.i18n.localize("GAMEBOOKS.Sheets.MissingSupplyItem"),
-                  available: Number.isFinite(source?.system?.[field]) &&
-                    (field !== "ammunition" || this.actor.items.has(source.id)),
-                };
-              })),
-          })));
+          .map(async (entry) => {
+            const customActions = this.actor.system.logEntryActions?.(entry) ?? [];
+            const hasEncounter = entry.system.encounter.size > 0 &&
+              this.actor.system.canStartEncounter?.(entry) !== false;
+            return {
+              entry, customActions, hasEncounter,
+              hasActions: entry.system.supplies.some(offer => offer.itemUuid) || hasEncounter || customActions.length > 0,
+              supplies: await Promise.all(entry.system.supplies
+                .map((offer, index) => ({ offer, index }))
+                .filter(({ offer }) => offer.itemUuid)
+                .map(async ({ offer, index }) => {
+                  const source = await fromUuid(offer.itemUuid);
+                  const field = offer.field ?? "quantity";
+                  return {
+                    ...offer,
+                    index,
+                    name: field === "ammunition"
+                      ? game.i18n.localize("GAMEBOOKS.Item.logEntry.FIELDS.supplies.ammunition")
+                      : source?.name || game.i18n.localize("GAMEBOOKS.Sheets.MissingSupplyItem"),
+                    available: Number.isFinite(source?.system?.[field]) &&
+                      (field !== "ammunition" || this.actor.items.has(source.id)),
+                  };
+                })),
+            };
+          }));
         context.canProgress = this.actor.system.isAlive !== false;
         break;
     }
@@ -420,6 +427,7 @@ export class GamebooksActorSheet extends api.HandlebarsApplicationMixin(sheets.A
     const entry = this._getEmbeddedDocument(target);
     const destination = await entry.system.selectAnswer(target.dataset.answerId);
     if (!destination) return;
+    await this.actor.system.onLogEntrySelected?.(destination);
     await this.render();
     this._scrollToLatestLogEntry();
   }
@@ -431,7 +439,7 @@ export class GamebooksActorSheet extends api.HandlebarsApplicationMixin(sheets.A
 
     const logEntry = this._getEmbeddedDocument(target);
     const npcUuids = logEntry?.system.encounter;
-    if (!npcUuids?.size) return;
+    if (!npcUuids?.size || this.actor.system.canStartEncounter?.(logEntry) === false) return;
     try {
       const prepareNpcCombatant = this.actor.system.prepareNpcCombatant?.bind(this.actor.system);
       const combat = await createNpcEncounter(this.actor, [...npcUuids], { prepareNpcCombatant });

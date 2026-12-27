@@ -15,6 +15,9 @@
           {{#if logEntry.hasEncounter}}
             <a class="encounter-action" data-action="startCombat"><i class="fas fa-dice-d20"></i> {{localize "GAMEBOOKS.Sheets.StartCombat"}}</a>
           {{/if}}
+          {{#each logEntry.customActions as |action|}}
+            <a class="log-entry-custom-action{{#if action.className}} {{action.className}}{{/if}}{{#if action.disabled}} disabled{{/if}}" {{#if action.disabled}}aria-disabled="true"{{else}}data-action="{{action.name}}"{{/if}} {{#each action.data as |value key|}}data-{{key}}="{{value}}" {{/each}}>{{#if action.icon}}<i class="fas {{action.icon}}"></i> {{/if}}{{action.label}}</a>
+          {{/each}}
           <hr />
         </div>
       {{/if}}
