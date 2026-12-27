@@ -48,8 +48,7 @@
       {{!-- Simple Initiative --}}
       {{else}}
       <input type="text" class="initiative-input" inputmode="numeric" pattern="^[+=\-]?\d*" value="{{initiative}}"
-         aria-label="{{localize "COMBATANT.FIELDS.initiative.label"}}"
-         {{#unless @root.user.isGM}}readonly{{/unless}}>
+         aria-label="{{localize "COMBATANT.FIELDS.initiative.label"}}">
 
       {{/if}}
 

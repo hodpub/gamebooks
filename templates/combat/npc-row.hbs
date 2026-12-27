@@ -8,11 +8,9 @@
       <button type="button" class="inline-control combatant-control icon fa-solid fa-bullseye gamebooks-target {{#if isTargeted}}active{{/if}}"
           data-action="targetGamebooksNpc" aria-label="{{localize "GAMEBOOKS.Combat.Target"}}"
           aria-pressed="{{isTargeted}}"></button>
-      {{#if @root.user.isGM}}
       <button type="button" class="inline-control combatant-control icon fa-solid fa-dice-d6"
           data-action="attackGamebooksNpc" aria-label="{{localize "GAMEBOOKS.Combat.Attack"}}"
           {{#unless isActiveTurn}}disabled{{/unless}}></button>
-      {{/if}}
       <div class="token-effects" data-tooltip-html="{{ effects.tooltip }}">
         {{#each effects.icons}}
         <img class="token-effect" src="{{ img }}" alt="{{ name }}">
@@ -38,8 +36,7 @@
     <span>{{initiative}}</span>
     {{else}}
     <input type="text" class="initiative-input" inputmode="numeric" pattern="^[+=\-]?\d*" value="{{initiative}}"
-       aria-label="{{localize "COMBATANT.FIELDS.initiative.label"}}"
-       {{#unless @root.user.isGM}}readonly{{/unless}}>
+       aria-label="{{localize "COMBATANT.FIELDS.initiative.label"}}">
     {{/if}}
     {{else if isOwner}}
     <button type="button" class="combatant-control roll" data-action="rollInitiative" data-tooltip
