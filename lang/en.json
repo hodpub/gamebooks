@@ -14,6 +14,11 @@
       "Miss": "{attacker} misses {defender}."
     },
     "Settings": {
+      "adventure": {
+        "Name": "Adventure",
+        "Hint": "Choose the adventure played in this world. Changing it reloads Foundry, imports its content if needed, and activates its starting scene.",
+        "None": "None"
+      },
       "debug": {
         "Name": "Debug",
         "Hint": "Enable debug features provided by modules."

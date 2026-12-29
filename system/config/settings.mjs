@@ -36,7 +36,34 @@ export async function configureCombatTracker() {
     await game.settings.set("core", "combatTrackerConfig", { ...setting, skipDefeated: true });
 }
 
-export function registerSettings() {
+export function registerSettings(adventures) {
+  game.settings.register(systemId, "adventure", {
+    name: "GAMEBOOKS.Settings.adventure.Name",
+    hint: "GAMEBOOKS.Settings.adventure.Hint",
+    scope: "world",
+    config: true,
+    requiresReload: true,
+    type: String,
+    choices: adventures,
+    default: "",
+  });
+
+  game.settings.register(systemId, "lastAdventure", {
+    name: "Last selected adventure",
+    scope: "world",
+    config: false,
+    type: String,
+    default: "",
+  });
+
+  game.settings.register(systemId, "knownAdventures", {
+    name: "Known adventures",
+    scope: "world",
+    config: false,
+    type: Array,
+    default: [],
+  });
+
   game.settings.register(systemId, "debug", {
     name: "GAMEBOOKS.Settings.debug.Name",
     hint: "GAMEBOOKS.Settings.debug.Hint",
@@ -57,6 +84,27 @@ export function registerSettings() {
       default: defaultValue,
     });
   }
+}
+
+/** Select a sole new adventure or open settings for new adventure choices. */
+export async function handleNewAdventures(adventures) {
+  const known = game.settings.get(systemId, "knownAdventures");
+  const available = Object.keys(adventures).filter(id => id !== "");
+  const added = available.filter(id => !known.includes(id));
+  if (!added.length) return;
+
+  await game.settings.set(systemId, "knownAdventures", [...known, ...added]);
+
+  if (available.length === 1 && !game.settings.get(systemId, "adventure")) {
+    await game.settings.set(systemId, "adventure", available[0]);
+    game.socket.emit("reload");
+    foundry.utils.debouncedReload();
+    return;
+  }
+
+  const settings = game.settings.sheet;
+  await settings.render({ force: true });
+  settings.changeTab("system", "categories");
 }
 
 /** Update roll settings and announce the resulting configuration if it changed. */

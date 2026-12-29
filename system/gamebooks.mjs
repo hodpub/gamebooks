@@ -6,7 +6,7 @@ import * as helpers from "./helpers/_module.mjs";
 import { systemId } from "./config/contants.mjs";
 import registerHandlebarsHelpers from "./helpers/handlebars.mjs";
 import { GamebooksCombatTracker } from "./apps/combat/combat-tracker.mjs";
-import { configureCombatTracker, configureRolls, registerSettings, updateDebugClass } from "./config/settings.mjs";
+import { configureCombatTracker, configureRolls, handleNewAdventures, registerSettings, updateDebugClass } from "./config/settings.mjs";
 
 const permittedActorPaths = new Set();
 
@@ -28,10 +28,13 @@ globalThis.gamebooks = {
   helpers,
   configureRolls,
   registerLogEntryActorPaths,
+  isAdventureSelected: id => game.settings.get(systemId, "adventure") === id,
+  hasAdventureChanged: id => game.settings.get(systemId, "lastAdventure") !== id,
+  finishAdventureChange: id => game.settings.set(systemId, "lastAdventure", id),
 };
 
 Hooks.once("init", function() {
-  registerSettings();
+  registerSettings(GAMEBOOKS.adventures);
   CONFIG.GAMEBOOKS = GAMEBOOKS;
   CONFIG.GAMEBOOKS.permittedActorPaths = permittedActorPaths;
   registerLogEntryActorPaths(["system.description", "system.notedParagraph", "system.health.value"]);
@@ -67,6 +70,9 @@ Hooks.once("init", function() {
 Hooks.once("ready", async function() {
   updateDebugClass(game.settings.get(systemId, "debug"));
   await configureCombatTracker();
+  if (!game.settings.get(systemId, "adventure") && game.settings.get(systemId, "lastAdventure"))
+    await game.settings.set(systemId, "lastAdventure", "");
+  await handleNewAdventures(GAMEBOOKS.adventures);
 });
 
 registerHandlebarsHelpers();
