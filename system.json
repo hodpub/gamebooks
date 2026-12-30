@@ -2,7 +2,7 @@
   "id": "gamebooks",
   "title": "Gamebooks",
   "description": "A generic system to play gamebooks. Does not have actor implementations, as each game book have their own. For commercial usage, please contact Hod Publishing.",
-  "version": "0.1.1",
+  "version": "1.0.0",
   "compatibility": {
     "minimum": "14",
     "verified": "14"
