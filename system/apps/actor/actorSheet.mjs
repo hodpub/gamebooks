@@ -98,7 +98,7 @@ export class GamebooksActorSheet extends api.HandlebarsApplicationMixin(sheets.A
 
     const button = frame.ownerDocument.createElement("button");
     button.type = "button";
-    button.classList.add("header-control", "icon", "fa-solid", "fa-book");
+    button.classList.add("header-control", "icon", "fa-solid", "fa-book-open-cover");
     button.dataset.action = "openGameRules";
     button.dataset.tooltip = "Game Rules";
     button.setAttribute("aria-label", "Game Rules");
