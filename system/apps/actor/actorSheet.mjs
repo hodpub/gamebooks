@@ -26,6 +26,7 @@ export class GamebooksActorSheet extends api.HandlebarsApplicationMixin(sheets.A
     },
     actions: {
       viewDoc: this.#viewDoc,
+      openGameRules: this.#openGameRules,
       createDoc: this.#createDoc,
       deleteDoc: this.#deleteDoc,
       toggleEffect: this.#toggleEffect,
@@ -87,6 +88,23 @@ export class GamebooksActorSheet extends api.HandlebarsApplicationMixin(sheets.A
       scrollable: [""],
     },
   };
+
+  /* -------------------------------------------------- */
+
+  /** @inheritdoc */
+  async _renderFrame(options) {
+    const frame = await super._renderFrame(options);
+    if (!this.actor.system.constructor.RULES_UUID) return frame;
+
+    const button = frame.ownerDocument.createElement("button");
+    button.type = "button";
+    button.classList.add("header-control", "icon", "fa-solid", "fa-book");
+    button.dataset.action = "openGameRules";
+    button.dataset.tooltip = "Game Rules";
+    button.setAttribute("aria-label", "Game Rules");
+    this.window.controls.before(button);
+    return frame;
+  }
 
   /* -------------------------------------------------- */
 
@@ -353,6 +371,18 @@ export class GamebooksActorSheet extends api.HandlebarsApplicationMixin(sheets.A
   }
 
   /* -------------------------------------------------- */
+  /* -------------------------------------------------- */
+
+  static async #openGameRules() {
+    const journal = await fromUuid(this.actor.system.constructor.RULES_UUID);
+    if (!journal) return ui.notifications.warn("Game Rules could not be found.");
+
+    if (journal.documentName === "JournalEntryPage")
+      await journal.parent.sheet.render(true, { pageId: journal.id });
+    else
+      await journal.sheet.render(true);
+  }
+
   /* -------------------------------------------------- */
 
   /**
