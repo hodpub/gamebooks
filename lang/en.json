@@ -105,7 +105,8 @@
             "value": { "label": "Current" },
             "max": { "label": "Maximum" }
           },
-          "notedParagraph": { "label": "Noted paragraph" }
+          "notedParagraph": { "label": "Noted paragraph" },
+          "carriedWeight": {"label": "Carried Weight"}
         }
       }
     },
