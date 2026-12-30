@@ -21,16 +21,31 @@ function registerLogEntryActorPaths(paths) {
   }
 }
 
+/** Activate an adventure's scene and start its playlist when the selection changes. */
+async function activateAdventure(id, sceneUuid, playlistId) {
+  if (!game.user.isGM) return;
+  const scene = await fromUuid(sceneUuid);
+  const playlist = game.playlists.get(playlistId);
+  if (game.scenes.active?.id !== scene.id)
+    await scene.activate({ updateData: playlist ? { playlist: playlistId } : {} });
+  else if (playlist && scene.playlist?.id !== playlistId)
+    await scene.update({ playlist: playlistId });
+  else if (playlist && !playlist.playing)
+    await playlist.playAll();
+
+  await game.settings.set(systemId, "lastAdventure", id);
+}
+
 globalThis.gamebooks = {
   apps,
   documents,
   dataModels,
   helpers,
   configureRolls,
+  activateAdventure,
   registerLogEntryActorPaths,
   isAdventureSelected: id => game.settings.get(systemId, "adventure") === id,
   hasAdventureChanged: id => game.settings.get(systemId, "lastAdventure") !== id,
-  finishAdventureChange: id => game.settings.set(systemId, "lastAdventure", id),
 };
 
 Hooks.once("init", function() {
