@@ -21,7 +21,7 @@
           <hr />
         </div>
       {{/if}}
-      {{#each logEntry.entry.system.answers as |answer|}}
+      {{#each logEntry.answers as |answer|}}
         <div class="answer {{answer.cssClass}}{{#unless @root.canProgress}} disabled{{/unless}}" {{#unless
           @root.canProgress}}aria-disabled="true" {{/unless}} {{#if @root.canProgress}}{{#unless
           ../entry.system.resolved}}{{#unless answer.selected}} data-action="turnTo" data-answer-id="{{answer._id}}"

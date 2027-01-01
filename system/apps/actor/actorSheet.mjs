@@ -206,6 +206,7 @@ export class GamebooksActorSheet extends api.HandlebarsApplicationMixin(sheets.A
             return {
               entry, customActions, hasEncounter,
               hasActions: entry.system.supplies.some(offer => offer.itemUuid) || hasEncounter || customActions.length > 0,
+              answers: Object.values(entry.system.answers).filter(answer => answer.target || this.actor.system.notedParagraph),
               supplies: await Promise.all(entry.system.supplies
                 .map((offer, index) => ({ offer, index }))
                 .filter(({ offer }) => offer.itemUuid)
